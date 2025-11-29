@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>BLACK HOLE — δJ Dissipation Law — Cornelius Aurelius</title>
+
+<!-- SEO -->
+<meta name="description" content="The δJ Dissipation Law by Cornelius Aurelius: a proposed physical smoothing principle describing monotonic decay of combined gradient and curvature energies under diffusion-type evolution. Includes verification code and scientific breakdown.">
+<meta name="author" content="Cornelius Aurelius">
+<meta name="robots" content="index, follow">
+
+<!-- OpenGraph -->
+<meta property="og:title" content="BLACK HOLE — δJ Dissipation Law — Cornelius Aurelius">
+<meta property="og:description" content="Scientific landing page for the δJ Dissipation Law establishing monotonic dissipation of combined gradient-curvature energies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://corneliusaurelius.com">
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Inter", Arial, sans-serif;
+        background: #000000;
+        color: #b0d9ff;
+        line-height: 1.6;
+    }
+
+    header {
+        padding: 80px 20px;
+        text-align: center;
+        background: radial-gradient(circle at center, #0a1e33, #000000);
+    }
+
+    h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        color: #6fc6ff;
+        text-shadow: 0 0 15px #009dff;
+        margin-bottom: 10px;
+    }
+
+    h2, h3 {
+        color: #7fcaff;
+        text-shadow: 0 0 10px #0071b3;
+    }
+
+    section {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+        background: #020b14;
+        border: 1px solid #062032;
+        border-radius: 10px;
+        box-shadow: 0 0 15px #003e63;
+    }
+
+    code, pre {
+        background: #001826;
+        color: #9fe0ff;
+        padding: 10px;
+        border-radius: 8px;
+        display: block;
+        overflow-x: auto;
+        border: 1px solid #004c70;
+    }
+
+    footer {
+        margin-top: 60px;
+        padding: 40px;
+        text-align: center;
+        background: #000814;
+        color: #67b7ff;
+        border-top: 1px solid #003049;
+    }
+
+    a {
+        color: #73cfff;
+        text-decoration: none;
+    }
+    a:hover {
+        text-shadow: 0 0 8px #00aaff;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BLACK HOLE — δJ Dissipation Law</h1>
+    <h2>Authored by Cornelius Aurelius</h2>
+</header>
+
+<section>
+<h2>Abstract</h2>
+<p>
+The δJ Dissipation Law proposes that the combined first-order and second-order geometric
+energy of a scalar field decreases monotonically under diffusion-type evolution. This energy
+functional,
+</p>
+
+<pre>
+δJ(A) = ⟨ |∇A| ⟩ + ⟨ |∇²A| ⟩
+</pre>
+
+<p>
+is shown via simulation and mathematical reasoning to act as a Lyapunov-like quantity, always
+decaying toward zero for bounded initial fields. This page includes real verification code
+and a peer-review-ready breakdown.
+</p>
+</section>
+
+<section>
+<h2>Simple Explanation</h2>
+<p>
+Imagine a flexible sheet covered with ripples (wiggles) and sharp bumps (spikes).
+Diffusion is like running your hand over the sheet:  
+• The slopes of the ripples flatten → gradient decreases  
+• The sharp spikes round out → curvature decreases  
+δJ measures “wiggly + spiky energy”.  
+Smoothing removes both — so δJ must shrink over time.
+</p>
+</section>
+
+<section>
+<h2>Formal Definition</h2>
+<p>From the official law document (PDF) :contentReference[oaicite:0]{index=0}:</p>
+
+<pre>
+∇A = (Aₓ, Aᵧ)
+Aₓ = roll(A, -1, 0) – A
+Aᵧ = roll(A, -1, 1) – A
+
+∇²A = Aᵢ₊₁ⱼ + Aᵢ₋₁ⱼ + Aᵢⱼ₊₁ + Aᵢⱼ₋₁ − 4Aᵢⱼ
+
+δJ(A) = ⟨ |∇A| ⟩ + ⟨ |∇²A| ⟩
+
+Evolution:
+Aₜ₊₁ = Aₜ + α ∇²Aₜ   ,  α > 0
+</pre>
+</section>
+
+<section>
+<h2>Verification Code (Real Simulations)</h2>
+<p>
+Taken directly from your verification notebook :contentReference[oaicite:1]{index=1}:
+</p>
+
+<pre>
+def delta_J(A):
+    Ax, Ay = grad(A)
+    lapA = laplacian(A)
+    term1 = np.mean(np.sqrt(Ax**2 + Ay**2))
+    term2 = np.mean(np.abs(lapA))
+    return term1 + term2
+
+def evolve_delta_J(A0, steps=150, alpha=0.10):
+    A = A0.copy()
+    J_vals = []
+    for _ in range(steps):
+        J_vals.append(delta_J(A))
+        A = A + alpha * laplacian(A)
+    return np.array(J_vals)
+</pre>
+
+<p>
+The notebook reports a <strong>PASS</strong> condition when δJ is monotonic and falls below 5% of its
+initial value — which occurs in your simulation.
+</p>
+</section>
+
+<section>
+<h2>Reproducibility Protocol</h2>
+<p>Any peer reviewer can verify the law using these steps:</p>
+
+<ol>
+<li>Create any bounded 2D scalar field (random or structured).</li>
+<li>Compute δJ(A) = mean gradient + mean |Laplacian|.</li>
+<li>Evolve using A ← A + α ∇²A with α between 0.05 and 0.25.</li>
+<li>Track δJ over 100–200 iterations.</li>
+<li>Verify monotonic decay and collapse toward zero.</li>
+</ol>
+</section>
+
+<section>
+<h2>Thought Experiment</h2>
+<p>
+Picture a black hole horizon covered in geometric “roughness”.  
+Classical gravitational evolution smooths horizons; diffusion smooths fields.  
+δJ captures the same qualitative idea: derivative energy cannot grow under smoothing
+flows — it drains away inevitably.
+</p>
+</section>
+
+<section>
+<h2>Testable Predictions</h2>
+<ul>
+<li>δJ must decrease at every timestep under pure diffusion.</li>
+<li>No oscillations or reversals are permitted.</li>
+<li>δJ should collapse to near zero for any bounded initial field.</li>
+<li>Noise components decay fastest, then structure.</li>
+</ul>
+</section>
+
+<section>
+<h2>Limitations</h2>
+<ul>
+<li>The law is verified for linear diffusion; nonlinear PDEs may behave differently.</li>
+<li>Real black-hole physics differs from classical diffusion — analogy is conceptual.</li>
+<li>Extremely fast noise collapse may hide long-lived modes if not tracked.</li>
+</ul>
+</section>
+
+<footer>
+<p><strong>Name:</strong> Cornelius Aurelius</p>
+<p><strong>Email:</strong> <a href="mailto:138licensing@gmail.com">138licensing@gmail.com</a></p>
+<p><strong>Website:</strong> <a href="https://corneliusaurelius.com">https://Corneliusaurelius.com</a></p>
+<p><strong>Legal:</strong><br>
+Omniscientrix–vΩ Legal Protection Charter and Addendum (v2.1) © 2025 Cornelius Aurelius —  
+DOI: 10.5281/zenodo.17362242</p>
+</footer>
+
+</body>
+</html>
